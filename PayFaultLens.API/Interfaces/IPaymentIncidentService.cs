@@ -4,6 +4,6 @@ namespace PayFaultLens.API.Interfaces;
 
 public interface IPaymentIncidentService
 {
-    Task<IReadOnlyList<PaymentIncident>> GetIncidentsAsync(
-        CancellationToken cancellationToken = default);
+     Task<List<PaymentIncident>> GetIncidentsAsync(
+        CancellationToken cancellationToken);
 }
