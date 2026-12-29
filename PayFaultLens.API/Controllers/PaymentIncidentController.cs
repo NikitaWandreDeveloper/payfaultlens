@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using PayFaultLens.API.Interfaces;
+using PayFaultLens.API.Models;
 
 namespace PayFaultLens.API.Controllers;
 
@@ -6,23 +8,21 @@ namespace PayFaultLens.API.Controllers;
 [Route("api/payment-incidents")]
 public class PaymentIncidentController : ControllerBase
 {
-    [HttpGet]
-    public IActionResult GetIncidents()
-    {
-        var incident = new
-        {
-            TransactionId = "TXN1001",
-            Amount = 5000.00m,
-            Currency = "INR",
-            PaymentGateway = "DemoGateway",
-            Status = "Unknown",
-            ErrorCode = "GATEWAY_TIMEOUT",
-            ErrorMessage = "Gateway response timed out.",
-            Severity = "High",
-            RecommendedAction =
-                "Verify payment status before retrying."
-        };
+    private readonly IPaymentIncidentService _incidentService;
 
-        return Ok(incident);
+    public PaymentIncidentController(
+        IPaymentIncidentService incidentService)
+    {
+        _incidentService = incidentService;
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<IReadOnlyList<PaymentIncident>>>
+        GetIncidents(CancellationToken cancellationToken)
+    {
+        var incidents = await _incidentService
+            .GetIncidentsAsync(cancellationToken);
+
+        return Ok(incidents);
     }
 }
