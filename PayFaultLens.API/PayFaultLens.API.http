@@ -1,0 +1,6 @@
+@PayFaultLens.API_HostAddress = http://localhost:5090
+
+GET {{PayFaultLens.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
