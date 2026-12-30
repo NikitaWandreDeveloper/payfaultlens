@@ -1,0 +1,71 @@
+name: PayFaultLens CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Restore backend
+        run: dotnet restore PayFaultLens.API
+
+      - name: Build backend
+        run: dotnet build PayFaultLens.API --no-restore
+
+      - name: Initialize database
+        run: |
+          dotnet tool restore
+          dotnet ef database update --project PayFaultLens.API
+        env:
+          ASPNETCORE_ENVIRONMENT: Development
+
+      - name: Install frontend dependencies
+        working-directory: payfaultlens-ui
+        run: npm ci
+
+      - name: Validate frontend
+        working-directory: payfaultlens-ui
+        run: npm run lint
+
+      - name: Build frontend
+        working-directory: payfaultlens-ui
+        run: npm run build
+
+      - name: Run integration tests
+        run: |
+          dotnet run --project PayFaultLens.API \
+            --no-build --no-launch-profile \
+            -- --environment Development \
+            --urls http://localhost:5001 &
+
+          cd payfaultlens-ui
+          npm run dev -- --port 5173 --strictPort &
+
+          curl --retry 15 --retry-delay 2 \
+            --retry-all-errors --fail \
+            http://localhost:5173/api/payment-incidents
+
+          node --test tests/incidents.test.mjs

@@ -1,0 +1,286 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f1f5f9;
+  color: #172b4d;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.dashboard {
+  max-width: 1400px;
+  margin: auto;
+  padding: 32px;
+}
+
+/* Header */
+
+header {
+  background: linear-gradient(120deg, #0f172a, #1e3a8a);
+  padding: 32px 36px;
+  border-radius: 18px;
+  color: white;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 24px #1e3a8a20;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: -1px;
+}
+
+header p {
+  margin: 8px 0 0;
+  color: #bfdbfe;
+  font-size: 16px;
+}
+
+/* Summary Cards */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.card {
+  background: white;
+  padding: 26px;
+  border-radius: 16px;
+  border-left: 5px solid #2563eb;
+  box-shadow: 0 4px 16px #0f172a09;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.card h2 {
+  margin: 12px 0 0;
+  font-size: 36px;
+  color: #2563eb;
+}
+
+.card.high {
+  border-left-color: #dc2626;
+}
+
+.card.high h2 {
+  color: #dc2626;
+}
+
+.card.medium {
+  border-left-color: #d97706;
+}
+
+.card.medium h2 {
+  color: #b45309;
+}
+
+/* Incident Panel */
+
+.incident-panel,
+.analysis-panel {
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px #0f172a09;
+  margin-bottom: 24px;
+}
+
+.incident-panel h2,
+.analysis-panel h2 {
+  font-size: 21px;
+  margin: 0 0 22px;
+  color: #0f172a;
+}
+
+/* Search */
+
+input[type="search"] {
+  width: 100%;
+  max-width: 400px;
+  padding: 13px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 24px;
+  background: #f8fafc;
+  color: #172b4d;
+}
+
+input[type="search"]:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Transaction Table */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 16px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+td {
+  padding: 20px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+td:first-child {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+td:nth-child(2) {
+  font-weight: 600;
+}
+
+td:nth-child(5) {
+  font-family: monospace;
+  font-size: 13px;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Severity Badges */
+
+.badge {
+  display: inline-block;
+  padding: 6px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge.high {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge.low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Analyze Button */
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  background: #64748b;
+  cursor: wait;
+}
+
+button:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* Analysis Panel */
+
+.analysis-panel {
+  border-left: 5px solid #4f46e5;
+  background: linear-gradient(120deg, #ffffff, #eef2ff);
+}
+
+.analysis-panel h2 {
+  color: #4338ca;
+}
+
+.analysis-panel h3 {
+  color: #1e293b;
+  font-size: 16px;
+  margin-top: 22px;
+}
+
+.analysis-panel p {
+  color: #475569;
+  line-height: 1.7;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+[role="alert"] {
+  color: #b91c1c;
+  background: #fef2f2;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .dashboard {
+    padding: 14px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  header {
+    padding: 24px;
+  }
+
+  header h1 {
+    font-size: 27px;
+  }
+
+  .incident-panel,
+  .analysis-panel {
+    padding: 18px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
